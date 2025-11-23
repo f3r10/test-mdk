@@ -35,6 +35,10 @@
             nodePackages.prettier
             nodePackages.eslint
             nodePackages.pnpm
+
+            # Vercel CLI for deployment
+            nodePackages.vercel
+
 						python
 portaudio
 
