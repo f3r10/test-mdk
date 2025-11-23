@@ -1,65 +1,108 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useCheckout } from "@moneydevkit/nextjs";
+import { useState } from "react";
+
+const products = [
+  {
+    id: 1,
+    name: "iPhone 15 Pro",
+    description: "6.1-inch display, A17 Pro chip, Titanium design",
+    price: 20,
+    image: "📱",
+  },
+  {
+    id: 2,
+    name: "Samsung Galaxy S24",
+    description: "6.2-inch AMOLED, Snapdragon 8 Gen 3, AI features",
+    price: 20,
+    image: "📱",
+  },
+  {
+    id: 3,
+    name: "Google Pixel 8 Pro",
+    description: "6.7-inch display, Tensor G3, Best camera",
+    price: 20,
+    image: "📱",
+  },
+  {
+    id: 4,
+    name: "OnePlus 12",
+    description: "6.8-inch display, Snapdragon 8 Gen 3, Fast charging",
+    price: 20,
+    image: "📱",
+  },
+  {
+    id: 5,
+    name: "Xiaomi 14 Ultra",
+    description: "6.73-inch display, Leica cameras, Premium build",
+    price: 20,
+    image: "📱",
+  },
+];
+
+export default function HomePage() {
+  const { navigate, isNavigating } = useCheckout();
+  const [purchasingId, setPurchasingId] = useState<number | null>(null);
+
+  const handlePurchase = (product: typeof products[0]) => {
+    setPurchasingId(product.id);
+    navigate({
+      title: product.name,
+      description: product.description,
+      amount: product.price,
+      currency: "SAT",
+      successUrl: "/checkout/success",
+    });
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-black py-12 px-4">
+      <div className="max-w-7xl mx-auto">
+        <header className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-zinc-900 dark:text-white mb-2">
+            Premium Cellphones
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-zinc-600 dark:text-zinc-400">
+            Discover the latest flagship smartphones
           </p>
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="bg-white dark:bg-zinc-800 rounded-xl shadow-lg overflow-hidden transition-transform hover:scale-105 hover:shadow-xl"
+            >
+              <div className="bg-gradient-to-br from-blue-500 to-purple-600 h-48 flex items-center justify-center text-7xl">
+                {product.image}
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">
+                  {product.name}
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4">
+                  {product.description}
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-zinc-900 dark:text-white">
+                    ${product.price}
+                  </span>
+                  <button
+                    onClick={() => handlePurchase(product)}
+                    disabled={isNavigating && purchasingId === product.id}
+                    className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium px-6 py-2 rounded-lg transition-colors"
+                  >
+                    {isNavigating && purchasingId === product.id
+                      ? "Processing..."
+                      : "Buy Now"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }
